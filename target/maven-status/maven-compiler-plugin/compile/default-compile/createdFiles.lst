@@ -1,0 +1,11 @@
+com\bibliotheque\MainApp.class
+com\bibliotheque\models\Livre.class
+com\bibliotheque\dao\EmpruntDAO.class
+com\bibliotheque\dao\LivreDAO.class
+com\bibliotheque\dao\MembreDAO.class
+com\bibliotheque\controllers\MainController$2.class
+com\bibliotheque\controllers\MainController.class
+com\bibliotheque\database\DatabaseConnection.class
+com\bibliotheque\models\Membre.class
+com\bibliotheque\controllers\MainController$1.class
+com\bibliotheque\models\Emprunt.class

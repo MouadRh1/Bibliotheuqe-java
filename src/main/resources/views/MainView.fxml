@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.bibliotheque.controllers.MainController">
+
+    <!-- HEADER -->
+    <top>
+        <VBox styleClass="header">
+            <Label text="📚 Gestion de Bibliothèque" styleClass="header-title"/>
+            <Label fx:id="lblStatut" text="" styleClass="status-label"/>
+        </VBox>
+    </top>
+
+    <!-- CONTENU PRINCIPAL -->
+    <center>
+        <TabPane styleClass="main-tabs">
+
+            <!-- ========== ONGLET LIVRES ========== -->
+            <Tab text="📖 Livres" closable="false">
+                <VBox spacing="10" styleClass="tab-content">
+                    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+                    <!-- Barre de recherche -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="searchLivre" promptText="🔍 Rechercher titre, auteur, ISBN..." prefWidth="300"/>
+                        <Button text="Rechercher" onAction="#onSearchLivre" styleClass="btn-secondary"/>
+                    </HBox>
+
+                    <!-- Tableau des livres -->
+                    <TableView fx:id="tableLivres" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colLivreId" text="ID" prefWidth="50"/>
+                            <TableColumn fx:id="colLivreTitre" text="Titre" prefWidth="220"/>
+                            <TableColumn fx:id="colLivreAuteur" text="Auteur" prefWidth="160"/>
+                            <TableColumn fx:id="colLivreIsbn" text="ISBN" prefWidth="130"/>
+                            <TableColumn fx:id="colLivreAnnee" text="Année" prefWidth="70"/>
+                            <TableColumn fx:id="colLivreQte" text="Qté Total" prefWidth="80"/>
+                            <TableColumn fx:id="colLivreQteDispo" text="Dispo" prefWidth="70"/>
+                        </columns>
+                        <placeholder><Label text="Aucun livre dans la bibliothèque"/></placeholder>
+                    </TableView>
+
+                    <!-- Formulaire ajout/modification -->
+                    <TitledPane text="Ajouter / Modifier un livre" expanded="true" styleClass="form-pane">
+                        <GridPane hgap="10" vgap="8">
+                            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+                            <Label text="Titre :" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                            <TextField fx:id="tfTitre" promptText="Titre du livre" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                            <Label text="Auteur :" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                            <TextField fx:id="tfAuteur" promptText="Auteur" prefWidth="180" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                            <Label text="ISBN :" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                            <TextField fx:id="tfIsbn" promptText="ISBN" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                            <Label text="Année :" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                            <TextField fx:id="tfAnnee" promptText="Ex: 2023" prefWidth="100" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                            <Label text="Quantité :" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                            <TextField fx:id="tfQuantite" promptText="Ex: 3" prefWidth="100" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                            <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="3" GridPane.columnSpan="3">
+                                <Button text="➕ Ajouter" onAction="#onAjouterLivre" styleClass="btn-primary"/>
+                                <Button text="✏️ Modifier" onAction="#onModifierLivre" styleClass="btn-secondary"/>
+                                <Button text="🗑️ Supprimer" onAction="#onSupprimerLivre" styleClass="btn-danger"/>
+                            </HBox>
+                        </GridPane>
+                    </TitledPane>
+                </VBox>
+            </Tab>
+
+            <!-- ========== ONGLET MEMBRES ========== -->
+            <Tab text="👤 Membres" closable="false">
+                <VBox spacing="10" styleClass="tab-content">
+                    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="searchMembre" promptText="🔍 Rechercher nom, prénom, email..." prefWidth="300"/>
+                        <Button text="Rechercher" onAction="#onSearchMembre" styleClass="btn-secondary"/>
+                    </HBox>
+
+                    <TableView fx:id="tableMembres" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colMembreId" text="ID" prefWidth="50"/>
+                            <TableColumn fx:id="colMembreNom" text="Nom" prefWidth="130"/>
+                            <TableColumn fx:id="colMembrePrenom" text="Prénom" prefWidth="130"/>
+                            <TableColumn fx:id="colMembreEmail" text="Email" prefWidth="200"/>
+                            <TableColumn fx:id="colMembreTel" text="Téléphone" prefWidth="120"/>
+                            <TableColumn fx:id="colMembreDate" text="Inscription" prefWidth="110"/>
+                        </columns>
+                        <placeholder><Label text="Aucun membre inscrit"/></placeholder>
+                    </TableView>
+
+                    <TitledPane text="Ajouter / Modifier un membre" expanded="true" styleClass="form-pane">
+                        <GridPane hgap="10" vgap="8">
+                            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+                            <Label text="Nom :" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                            <TextField fx:id="tfNom" promptText="Nom" prefWidth="180" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                            <Label text="Prénom :" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                            <TextField fx:id="tfPrenom" promptText="Prénom" prefWidth="180" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                            <Label text="Email :" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                            <TextField fx:id="tfEmail" promptText="email@exemple.com" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                            <Label text="Téléphone :" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                            <TextField fx:id="tfTel" promptText="06XXXXXXXX" prefWidth="150" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                            <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="2" GridPane.columnSpan="3">
+                                <Button text="➕ Ajouter" onAction="#onAjouterMembre" styleClass="btn-primary"/>
+                                <Button text="✏️ Modifier" onAction="#onModifierMembre" styleClass="btn-secondary"/>
+                                <Button text="🗑️ Supprimer" onAction="#onSupprimerMembre" styleClass="btn-danger"/>
+                            </HBox>
+                        </GridPane>
+                    </TitledPane>
+                </VBox>
+            </Tab>
+
+            <!-- ========== ONGLET EMPRUNTS ========== -->
+            <Tab text="🔄 Emprunts" closable="false">
+                <VBox spacing="10" styleClass="tab-content">
+                    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+                    <!-- Nouvel emprunt -->
+                    <TitledPane text="Nouvel emprunt" expanded="true" styleClass="form-pane">
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+                            <Label text="Membre :"/>
+                            <ComboBox fx:id="cbMembreEmprunt" prefWidth="220" promptText="Choisir un membre"/>
+                            <Label text="Livre :"/>
+                            <ComboBox fx:id="cbLivreEmprunt" prefWidth="250" promptText="Choisir un livre"/>
+                            <Button text="📤 Enregistrer l'emprunt" onAction="#onEmprunter" styleClass="btn-primary"/>
+                        </HBox>
+                    </TitledPane>
+
+                    <!-- Tableau des emprunts -->
+                    <TableView fx:id="tableEmprunts" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colEmpruntId" text="ID" prefWidth="50"/>
+                            <TableColumn fx:id="colEmpruntMembre" text="Membre" prefWidth="180"/>
+                            <TableColumn fx:id="colEmpruntLivre" text="Livre" prefWidth="220"/>
+                            <TableColumn fx:id="colEmpruntDate" text="Date emprunt" prefWidth="120"/>
+                            <TableColumn fx:id="colEmpruntRetourPrevu" text="Retour prévu" prefWidth="120"/>
+                            <TableColumn fx:id="colEmpruntStatut" text="Statut" prefWidth="110"/>
+                        </columns>
+                        <placeholder><Label text="Aucun emprunt enregistré"/></placeholder>
+                    </TableView>
+
+                    <!-- Bouton retour -->
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Button text="📥 Retourner le livre sélectionné" onAction="#onRetourner" styleClass="btn-secondary"/>
+                    </HBox>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+</BorderPane>
